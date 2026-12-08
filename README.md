@@ -59,19 +59,6 @@ C 层：`XH_SSPI_v1_Create / Init / Transfer / PinSet / GetStats / Destroy`，
 仅 `xh_def.h`（X-HiBer-OS 接口头）。驱动实体需要 CMSIS 设备头
 （`stm32cubemx` 目标存在时编译），纯模块工程包含头文件无副作用。
 
-## 实测记录（RM C 板C，2026-12-08）
-
-板C（`XH_TEST_IMU_SSOFT=1`）用本库在同一组引脚（PB3/PB4/PA7，从 AF5 切成
-GPIO 输出/输入）驱动同一颗 BMI088，与板A/板B 的硬件 SPI 通道同板型对照：
-
-| 项 | 板C（软件模拟，~2 MHz） | 板A（硬件 SPI1） |
-| --- | --- | --- |
-| `Held()/Init()`（CHIP_ID + 回读校验） | 1 / 0 (OK) | 1 / 0 (OK) |
-| CHIP_ID | 0x0F / 0x1E | 0x0F / 0x1E |
-| 采样 | reads=129，err=0 | reads=145，err=0 |
-| 重力 | 板斜放：ax=-7.14、az=+6.50，合矢量 9.66 m/s² | 板平放：az=+9.74 m/s² |
-| 温度 | 28.1 °C | 30.4 °C |
-
 结论：软件模拟通道功能完整正确。速度差距（软 ~2 MHz + 逐位忙等 vs
 硬件 656 kHz 外设 + HAL 调用）在批量采样上的代价是客观存在的，
 通道类型标注（`XH_IMU_v1_BUS_KIND_SOFTWARE`）就是为了把这一点显式化。
