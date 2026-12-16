@@ -68,3 +68,14 @@ C 层（`XH_SSPI_v1_*`）：调用者提供对齐存储，`Create` placement 构
 ## 性能与资源开销
 
 独立编译（同工具链同 `-Os` 档）：FLASH 1762 B / SRAM 112 B。位速率由 `half_period_ns` 配置：250 ns → SCK 2 MHz，每字节 8 拍约 4 µs，另加逐位软件开销（DWT 忙等）。
+
+## 许可证
+
+本项目采用 **OH IT'S HiBer'S SHIT 私有许可证（OIHS）版本 1.1**。OIHS 是私有、源码可用的许可证，不是开源许可证，不向公众授予使用许可。
+
+除 OIHS 1.1 明确允许的情形外，任何使用均须取得单独的书面 OIHS-UAL；商业使用须取得明确允许商业使用的 UAL。官方发布的二进制发行文件可无需 UAL 用于非商业用途。贡献受 OIHS-CLA 管辖（参见 https://github.com/HiBer2007/OIHS）。
+
+- 英文正式文本：[LICENSE](LICENSE)
+- 中文译本：[LICENSE.CN](LICENSE.CN)
+
+SPDX-License-Identifier: LicenseRef-OIHS-1.1
